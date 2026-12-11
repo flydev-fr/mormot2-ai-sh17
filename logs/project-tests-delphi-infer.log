@@ -1,0 +1,2 @@
+>>> infer.tests (x86_64-win64, Delphi 37.0)
+PASS: infer.tests - Total assertions failed for all test suits:  0 / 11,498 (Log: <bench>\src\mormot2-ai\bin\delphi\infer.tests.log)

@@ -1,0 +1,9 @@
+power throttling: off
+backend: fast, 22 threads, Q8_0 kernel avx2, exact 0, tiled attention 1
+loaded in 220 ms: 28 layers, hidden 1024, vocab 151936, weights Q8_0, peak 667 MB
+attention: split keys 64, split groups 2048, attndec.comp 0 (256 groups, from 512 keys)
+KV cache in half floats: 1, experts chosen on the device: 0
+vulkan: AMD Radeon RX 9060 XT (type 2), weights uploaded in 220 ms, peak 692 MB
+prefill: 1 tokens in 3 ms = 309.597523219814 tokens/s
+decode: 128 tokens in 491 ms = 260.237710884036 tokens/s (3.842640625 ms/token)
+context: 129 tokens, peak 693 MB, tokens hash 1333254474 / -2107808660

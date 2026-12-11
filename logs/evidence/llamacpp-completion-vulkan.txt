@@ -1,0 +1,43 @@
+0.00.069.563 I llama_completion: llama backend init
+0.00.069.568 I llama_completion: load the model and apply lora adapter, if any
+0.00.324.762 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.245.223 I cmn          init: llama threadpool init, n_threads = 16
+0.01.341.763 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.01.342.407 I llama_completion: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.01.342.412 I 
+0.01.342.434 I system_info: n_threads = 16 (n_threads_batch = 16) / 32 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.342.434 I 
+0.01.342.691 I sampler seed: 4294967295
+0.01.342.704 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.342.711 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.342.711 I generate: n_ctx = 40960, n_batch = 2048, n_predict = 96, n_keep = 0
+0.01.342.711 I 
+user
+Why is the sky blue? Answer in two sentences.
+assistant
+<think>
+Okay, the user is asking why the sky is blue. Let me start by recalling the basic reason. I know that the color of the sky is due to the way sunlight interacts with the atmosphere. So, the first sentence should mention that. Then, I need to explain the process. Maybe mention how water molecules in the atmosphere refract sunlight, making it appear blue. Wait, but I should make sure the explanation is clear and concise. Also, check if there
+
+0.01.658.503 I common_perf_print:    sampling time =       9.15 ms
+0.01.658.504 I common_perf_print:    samplers time =       4.80 ms /   115 tokens
+0.01.658.504 I common_perf_print:        load time =    1070.79 ms
+0.01.658.507 I common_perf_print: prompt eval time =      13.04 ms /    19 tokens (    0.69 ms per token,  1456.83 tokens per second)
+0.01.658.508 I common_perf_print:        eval time =     292.66 ms /    95 runs   (    3.08 ms per token,   324.61 tokens per second)
+0.01.658.508 I common_perf_print:       total time =     316.74 ms /   114 tokens
+0.01.658.510 I common_perf_print: unaccounted time =       1.89 ms /   0.6 %      (total - sampling - prompt eval - eval) / (total)
+0.01.658.510 I common_perf_print:    graphs reused =         94
+0.01.658.511 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

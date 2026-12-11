@@ -1,0 +1,30 @@
+{
+  "Date": "2026-12-11T17:25:03",
+  "OS": "Microsoft Windows 11 Professionnel 10.0.26300",
+  "CPU": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "GPU": "AMD Radeon RX 9060 XT",
+  "GpuDriver": "32.0.32029.2010",
+  "GpuDriverDate": "2026-11-18",
+  "VulkanSummary": "logs/vulkaninfo-summary.txt",
+  "Mormot2AiCommit": "8515e8c5d2a075cd3de4c76a798a3ee880a6cb65",
+  "Mormot2Commit": "3a4443f95bf880537f9420d93ae471f14b487c7f",
+  "Delphi": "dcc (Embarcadero Delphi for Windows) 37.0",
+  "LlamaVersion": "version: 1.1.1-dev (build 12977, commit 1579b0254); built with Clang 22.1.8 for Windows x86_64",
+  "ModelSha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "Pins": {
+    "Mormot2AiRepo": "https://github.com/landrix/mormot2-ai.git",
+    "Mormot2AiTag": "v0.1.0",
+    "Mormot2AiCommit": "8515e8c5d2a075cd3de4c76a798a3ee880a6cb65",
+    "Mormot2Repo": "https://github.com/synopse/mORMot2.git",
+    "Mormot2Commit": "3a4443f95bf880537f9420d93ae471f14b487c7f",
+    "StaticUrl": "https://github.com/synopse/mORMot2/releases/download/2.4-stable/mormot2static.7z",
+    "StaticSha256": "217abb09cc0bbc32a6deb172f2f7bc423ae723f390d7f9c665bbb0e339502b5b",
+    "LlamaBuild": "b12977",
+    "LlamaCommit": "1579b02545274244eb159d204218d8dfab37baf0",
+    "LlamaUrl": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip",
+    "LlamaSha256": "7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f",
+    "ModelRevision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "ModelUrl": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf",
+    "ModelSha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  }
+}

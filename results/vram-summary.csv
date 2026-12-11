@@ -1,0 +1,6 @@
+"Command","Engine","ProcessPeakMaxMiB","ProcessPeakMinMiB","BoardDeltaMaxMiB","BoardDeltaMinMiB"
+"llama-pp512","llama.cpp","1016","1016","1020","1016"
+"llama-tg128-d0","llama.cpp","751,7","751,7","751,7","739,7"
+"llama-tg128-d512","llama.cpp","1069,8","1069,8","1069,8","1069,8"
+"native-1-128","mormot2-ai","669","655","669","656"
+"native-512-128","mormot2-ai","734,5","734,5","734,5","734,5"

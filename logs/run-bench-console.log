@@ -1,0 +1,102 @@
+== setup: sources
+== setup: mORMot2 static objects (Delphi)
+== setup: build llm-bench and llm-quickstart (tag script, Delphi Win64)
+>>> demo llm-bench (x86_64-win64, Delphi 37.0)
+OK: <bench>\src\mormot2-ai\bin\delphi\demos\llm-bench.exe
+ALL DEMOS OK
+>>> demo llm-quickstart (x86_64-win64, Delphi 37.0)
+OK: <bench>\src\mormot2-ai\bin\delphi\demos\llm-quickstart.exe
+ALL DEMOS OK
+== setup: llama.cpp b12977 Vulkan x64
+== setup: model
+== model hash
+Qwen3-0.6B-Q8_0.gguf sha256 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031
+== environment
+Date             2026-12-11T17:25:03
+OS               Microsoft Windows 11 Professionnel 10.0.26300
+CPU              AMD Ryzen 9 9950X3D 16-Core Processor
+GPU              AMD Radeon RX 9060 XT
+GpuDriver        32.0.32029.2010
+GpuDriverDate    2026-11-18
+VulkanSummary    logs/vulkaninfo-summary.txt
+Mormot2AiCommit  8515e8c5d2a075cd3de4c76a798a3ee880a6cb65
+Mormot2Commit    3a4443f95bf880537f9420d93ae471f14b487c7f
+Delphi           dcc (Embarcadero Delphi for Windows) 37.0
+LlamaVersion     version: 1.1.1-dev (build 12977, commit 1579b0254); built with Clang 22.1.8 for Windows x86_64
+ModelSha256      9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031
+== evidence: short text generation
+The sky is blue because it contains a mixture of nitrogen and oxygen molecules, which scatter light in the atmosphere. This scattering process, known as Rayleigh scattering, causes the blue light to be scattered more than other colors, making the sky appear blue.
+== evidence: device, offload and KV placement (llama-bench -v) / GPU shader profile (llm-bench)
+llama-pp512: offloaded 29/29 layers to GPU; llama_kv_cache:    Vulkan0 KV buffer size =    56.00 MiB
+llama-tg128-d512: offloaded 29/29 layers to GPU; llama_kv_cache:    Vulkan0 KV buffer size =    84.00 MiB
+llama-tg128-d0: offloaded 29/29 layers to GPU; llama_kv_cache:    Vulkan0 KV buffer size =    28.00 MiB
+power throttling: off
+backend: fast, 22 threads, Q8_0 kernel avx2, exact 0, tiled attention 1
+loaded in 224 ms: 28 layers, hidden 1024, vocab 151936, weights Q8_0, peak 667 MB
+attention: split keys 64, split groups 2048, attndec.comp 0 (256 groups, from 512 keys)
+KV cache in half floats: 1, experts chosen on the device: 0
+vulkan: AMD Radeon RX 9060 XT (type 2), weights uploaded in 226 ms, peak 692 MB
+prefill: 512 tokens in 130 ms = 3921.41845058017 tokens/s
+  2 batches, host recording 0.661 ms, submit and wait 127.596 ms; GPU 127.353 ms: linear 92.786 ms (72 pct, 225 x), attention 29.736 ms (23 pct, 56 x), attnmerge 1.671 ms (1 pct, 56 x), qkrope 1.408 ms (1 pct, 56 x), addnorm 1.034 ms (0 pct, 110 x), swiglu 0.615 ms (0 pct, 56 x), copy 0.075 ms (0 pct, 6 x), rmsnorm 0.016 ms (0 pct, 3 x), add 0.008 ms (0 pct, 2 x)
+decode: 128 tokens in 558 ms = 229.369717104709 tokens/s (4.3597734375 ms/token)
+  128 batches, host recording 36.501 ms, submit and wait 437.561 ms; GPU 457.869 ms: linear 300.996 ms (65 pct, 14464 x), attention 114.676 ms (25 pct, 3584 x), addnorm 14.735 ms (3 pct, 7040 x), attnmerge 11.083 ms (2 pct, 3584 x), qkrope 9.794 ms (2 pct, 3584 x), swiglu 3.565 ms (0 pct, 3584 x), copy 2.349 ms (0 pct, 512 x), rmsnorm 0.541 ms (0 pct, 256 x), add 0.128 ms (0 pct, 128 x)
+context: 640 tokens, peak 694 MB, tokens hash 1629078066 / -464837137
+== warm-up (discarded)
+== measured pass 1 / 5
+mormot2-ai  pp512          3 925,4 t/s
+mormot2-ai  tg128@d512       277,5 t/s
+llama.cpp   pp512         14 566,0 t/s
+llama.cpp   tg128@d512       289,1 t/s
+mormot2-ai  tg128@d0         258,3 t/s
+llama.cpp   tg128@d0         325,2 t/s
+== measured pass 2 / 5
+mormot2-ai  pp512          3 944,9 t/s
+mormot2-ai  tg128@d512       279,0 t/s
+llama.cpp   pp512         14 641,0 t/s
+llama.cpp   tg128@d512       289,2 t/s
+mormot2-ai  tg128@d0         260,5 t/s
+llama.cpp   tg128@d0         326,5 t/s
+== measured pass 3 / 5
+mormot2-ai  pp512          3 928,6 t/s
+mormot2-ai  tg128@d512       277,6 t/s
+llama.cpp   pp512         15 378,1 t/s
+llama.cpp   tg128@d512       307,7 t/s
+mormot2-ai  tg128@d0         258,9 t/s
+llama.cpp   tg128@d0         326,7 t/s
+== measured pass 4 / 5
+mormot2-ai  pp512          3 911,9 t/s
+mormot2-ai  tg128@d512       277,7 t/s
+llama.cpp   pp512         14 646,4 t/s
+llama.cpp   tg128@d512       290,2 t/s
+mormot2-ai  tg128@d0         261,6 t/s
+llama.cpp   tg128@d0         325,1 t/s
+== measured pass 5 / 5
+mormot2-ai  pp512          3 943,8 t/s
+mormot2-ai  tg128@d512       278,3 t/s
+llama.cpp   pp512         14 664,5 t/s
+llama.cpp   tg128@d512       288,1 t/s
+mormot2-ai  tg128@d0         259,5 t/s
+llama.cpp   tg128@d0         325,1 t/s
+
+Engine     Scenario   Runs   Median      Min      Max
+------     --------   ----   ------      ---      ---
+llama.cpp  pp512         5 14646,40 14566,00 15378,10
+mormot2-ai pp512         5  3928,60  3911,90  3944,90
+llama.cpp  tg128@d0      5   325,20   325,10   326,70
+mormot2-ai tg128@d0      5   259,50   258,30   261,60
+llama.cpp  tg128@d512    5   289,20   288,10   307,70
+mormot2-ai tg128@d512    5   277,70   277,50   279,00
+
+
+== VRAM (3 separate runs per command, sampled every 50 ms)
+
+Command          Engine     ProcessPeakMaxMiB ProcessPeakMinMiB BoardDeltaMaxMiB BoardDeltaMinMiB
+-------          ------     ----------------- ----------------- ---------------- ----------------
+llama-pp512      llama.cpp            1016,00           1016,00          1020,00          1016,00
+llama-tg128-d0   llama.cpp             751,70            751,70           751,70           739,70
+llama-tg128-d512 llama.cpp            1069,80           1069,80          1069,80          1069,80
+native-1-128     mormot2-ai            669,00            655,00           669,00           656,00
+native-512-128   mormot2-ai            734,50            734,50           734,50           734,50
+
+
+== done: results\summary.csv, runs.csv, vram.csv, vram-summary.csv, environment.json, results\raw, logs\evidence

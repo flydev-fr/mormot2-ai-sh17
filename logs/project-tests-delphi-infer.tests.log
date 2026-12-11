@@ -1,0 +1,712 @@
+
+   mORMot AI Inference Tests
+  ---------------------------
+
+
+1. Infer
+
+ 1.1. Infer reference: 
+  - Datasets are intact: 39 assertions passed  14.01ms
+  - Corruption is rejected: 10 assertions passed  13.90ms
+  - Compare catches errors: 16 assertions passed  7us
+  - Tiny fixture is consistent: 36 assertions passed  334us
+  - Bge M 3 reference is consistent: 63 assertions passed  7.15ms
+  - Operator fixtures are sound: 10 assertions passed  155us
+  Total failed: 0 / 174 - Infer reference PASSED  35.62ms
+
+ 1.2. Infer engine: 
+  - Safe tensors reads fixture: 81 assertions passed  378us
+  - Safe tensors refuses damage: 40 assertions passed  304us
+  - Safe tensors index: 27 assertions passed  5.48ms
+  - Erf is accurate: 31 assertions passed  7us
+  - Cpu operations match fixtures: 12 assertions passed  25us
+  - Cpu operations keep their contract: 8 assertions passed  3us
+  Total failed: 0 / 199 - Infer engine PASSED  6.37ms
+
+ 1.3. Infer xlmr: 
+  - Tiny forward matches reference: 41 assertions passed  1.11ms
+  - Padding does not change results: 2 assertions passed  365us
+  - Forward refuses bad input: 4 assertions passed  1.18ms
+  - Keep mask and context reuse: 6 assertions passed  706us
+  - Load refuses foreign models: 7 assertions passed  4.27ms
+  - Bge M 3 forward matches reference: 1 assertion passed  145us
+     SKIP BGE-M3 F32: no converted weights (tools/infer-ref, make_reference.py bge-m3)
+  - Bge M 3 text to embedding: 1 assertion passed  86us
+     SKIP BGE-M3 text to embedding: no converted model
+  Total failed: 0 / 62 - Infer xlmr PASSED  7.91ms
+
+ 1.4. Infer tokenizer: 
+  - Ids match reference: 1 assertion passed  6us
+     SKIP tokenizer: no vendor/models/bge-m3/tokenizer.json (tools/infer-ref, make_reference.py bge-m3)
+  - Invalid utf 8 is replaced: 1 assertion passed  1us
+     SKIP tokenizer: no vendor/models/bge-m3/tokenizer.json (tools/infer-ref, make_reference.py bge-m3)
+  - Foreign pipeline is refused: 1 assertion passed  330us
+  - Changed file is refused: 1 assertion passed  3us
+     SKIP tokenizer: no vendor/models/bge-m3/tokenizer.json (tools/infer-ref, make_reference.py bge-m3)
+  Total failed: 0 / 4 - Infer tokenizer PASSED  452us
+
+ 1.5. Infer gguf: 
+  - Half float like ggml: 8 assertions passed  797us
+  - Row to F 32 widens: 20 assertions passed  4us
+  - Quantize like ggml: 11 assertions passed  238us
+  - Linear Q 8 like ggml: 9 assertions passed  151us
+  - Q 4 like ggml: 26 assertions passed  166us
+  - Q 5 like ggml: 10 assertions passed  150us
+  - Q 51 like ggml: 11 assertions passed  146us
+     Q5_1 linear against ggml: n=18 failed=0 nonfinite=0 worst=-1 maxabs=0.00135040283203 maxrel=0.00008299079617 cos=0.99999999932599 norm=86.3658104492217/86.3652587964401
+  - Mxfp 4 like ggml: 20 assertions passed  182us
+  - K quants like ggml: 27 assertions passed  245us
+  - Reader reads tiny file: 13 assertions passed  191us
+  - Reader refuses damaged files: 39 assertions passed  93.02ms
+  - Tiny gguf forward matches reference: 18 assertions passed  863us
+  - Gguf model refuses foreign files: 12 assertions passed  2.20ms
+  - Padding inside sequence: 6 assertions passed  613us
+  - Tiny gguf tokenizer and embedder: 8 assertions passed  255us
+  - Gguf tokenizer refuses foreign metadata: 16 assertions passed  5.02ms
+  - Bge M 3 gguf tokenizer: 1 assertion passed  117us
+     SKIP BGE-M3 Q8: no vendor/models/bge-m3-q8_0.gguf (see docs/native-embeddings.md, lembed oracle)
+  - Bge M 3 Q 8 short texts: 2 assertions passed  152us
+     SKIP BGE-M3 Q8: no vendor/models/bge-m3-q8_0.gguf (see docs/native-embeddings.md, lembed oracle)
+     SKIP BGE-M3 Q8: no vendor/models/bge-m3-q8_0.gguf (see docs/native-embeddings.md, lembed oracle)
+  - Bge M 3 Q 8 corpus gate: no assertion  2us
+     SKIP BGE-M3 Q8 corpus gate: set LAI_INFER_GATE=1 (fast backend, a few minutes; LAI_INFER_GATE_REF=1 adds the scalar reference, an hour)
+  Total failed: 0 / 257 - Infer gguf PASSED  105.08ms
+
+ 1.6. Infer fast: 
+  - Kernels match pascal: 188 assertions passed  110us
+     Q8_0 kernel: avx2
+  - Linear is bit identical: 18 assertions passed  24.40ms
+  - Elementwise ops are bit identical: 19 assertions passed  5.64ms
+  - Linear Q 4 matches reference: 13 assertions passed  7.41ms
+  - Linear Q 5 matches reference: 14 assertions passed  8.72ms
+  - Linear Q 51 matches reference: 20 assertions passed  43.36ms
+  - Linear mxfp 4 matches reference: 15 assertions passed  21.01ms
+  - Linear K matches reference: 61 assertions passed  41.89ms
+  - Fast mode within tolerance: 12 assertions passed  8.02ms
+     fast Q8_0 Linear: worst relative error 0.00000027906866
+  - Decoder ops match reference: 132 assertions passed  72.16ms
+  - Decode attention matches chunk: 90 assertions passed  15.70ms
+  - Prefill attention matches rows: 51 assertions passed  76.37ms
+  - Decoder norm and swi glu: 94 assertions passed  98.09ms
+  - Gelu glu and masked softmax: 56 assertions passed  108.57ms
+  - Vec exp kernels: 103 assertions passed  3.67ms
+     vector exp: at most 2 ulp over [-87, 0]
+  - Rows F 32x 4 match single: 102 assertions passed  16.66ms
+  - Half conversions: 1,439 assertions passed  2.96ms
+  - Causal attention F 16 matches F 32: 221 assertions passed  700.22ms
+  - Delta rule matches reference: 49 assertions passed  4.50ms
+  - Thread pool runs every item once: 7 assertions passed  18.14ms
+  - Thread pool worker index: 8 assertions passed  9.15ms
+  - Concurrent callers are correct: 6 assertions passed  29.52ms
+  - Forward is bit identical: 3 assertions passed  2.09ms
+     SKIP BGE-M3 Q8 against the reference: no vendor/models/bge-m3-q8_0.gguf
+  - Native embedder adapter: 7 assertions passed  319us
+  Total failed: 0 / 2,728 - Infer fast PASSED  1.32s
+
+ 1.7. Infer grammar: 
+  - Objects: 59 assertions passed  248us
+  - Literals and any of: 49 assertions passed  137us
+  - References: 18 assertions passed  96us
+  - Refused: 96 assertions passed  715us
+  - Strings and limits: 46 assertions passed  84us
+  - Undo log: 6 assertions passed  50us
+  - Token mask: 92 assertions passed  452.24ms
+  - Sampler mask: 5 assertions passed  1.46ms
+  - Control inventory: 1 assertion passed  125us
+  Total failed: 0 / 372 - Infer grammar PASSED  455.22ms
+
+ 1.8. Infer bpe: 
+  - Nfc matches reference: 2 assertions passed  7.27ms
+  - Unicode basics: 25 assertions passed  6.11ms
+  - Merge order and refusals: 18 assertions passed  4.73ms
+  - Python json formatting: 24 assertions passed  320us
+  - Ids match reference: 1 assertion passed  3us
+     SKIP qwen3 tokenizer: no vendor/models/qwen3-0.6b/tokenizer.json (tools/infer-ref, make_reference_qwen3.py)
+  - Literals and invalid utf 8: 1 assertion passed  5us
+     SKIP qwen3 tokenizer: no vendor/models/qwen3-0.6b/tokenizer.json (tools/infer-ref, make_reference_qwen3.py)
+  - Gguf tokenizer: 6 assertions passed  671us
+     SKIP qwen3 tokenizer: no vendor/models/qwen3-0.6b/tokenizer.json (tools/infer-ref, make_reference_qwen3.py)
+  - Vocab merges files: 53 assertions passed  20.25ms
+  - Vocab merges match tokenizer json: 1 assertion passed  12us
+     SKIP qwen3 tokenizer: no vendor/models/qwen3-0.6b/tokenizer.json (tools/infer-ref, make_reference_qwen3.py)
+  - Chat template matches reference: 1 assertion passed  5us
+     SKIP qwen3 tokenizer: no vendor/models/qwen3-0.6b/tokenizer.json (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 25 chat template matches reference: 1 assertion passed  155us
+     SKIP Qwen2.5 chat template: no vendor/models/qwen2.5-0.5b-instruct (tools/infer-ref, make_reference_qwen2.py)
+  Total failed: 0 / 133 - Infer bpe PASSED  39.79ms
+
+ 1.9. Infer harmony: 
+  - O 200k classes: 25 assertions passed  21.71ms
+  - O 200k split matches reference: 3 assertions passed  9.20ms
+  - O 200k pipeline: 22 assertions passed  3.06ms
+  - O 200k ids match reference: 1 assertion passed  3us
+     SKIP gpt-oss tokenizer: no vendor/models/gpt-oss-20b/tokenizer.json (revision in tests/data/infer-ref/gpt-oss-tokens/manifest.json)
+  - O 200k tokens: 1 assertion passed  10us
+     SKIP gpt-oss tokenizer: no vendor/models/gpt-oss-20b/tokenizer.json (revision in tests/data/infer-ref/gpt-oss-tokens/manifest.json)
+  - O 200k gguf: 1 assertion passed  1us
+     SKIP gpt-oss tokenizer: no vendor/models/gpt-oss-20b/tokenizer.json (revision in tests/data/infer-ref/gpt-oss-tokens/manifest.json)
+  - Harmony template text: 3 assertions passed  4.53ms
+  - Harmony template ids: 1 assertion passed  5us
+     SKIP gpt-oss tokenizer: no vendor/models/gpt-oss-20b/tokenizer.json (revision in tests/data/infer-ref/gpt-oss-tokens/manifest.json)
+  - Harmony template rules: 17 assertions passed  742us
+  - Harmony parser: 33 assertions passed  525us
+  - Harmony strict json: 35 assertions passed  44.73ms
+  - Harmony request options: 11 assertions passed  590us
+  - Decode draws tokenizer ids: 4 assertions passed  8.59ms
+  - Gpt oss 20b chat: 1 assertion passed  122us
+     SKIP gpt-oss-20b chat: no vendor/models/gpt-oss-20b
+  Total failed: 0 / 158 - Infer harmony PASSED  94.10ms
+
+ 1.10. Infer gemma 4: 
+  - Gemma 4 tokenizer pipeline: 53 assertions passed  5.46ms
+  - Gemma 4 tokenizer ids: 1 assertion passed  3us
+     SKIP Gemma 4 tokenizer: no vendor/models/gemma-4-26B-A4B-it/tokenizer.json (revision in tests/data/infer-ref/gemma4-tokens/manifest.json)
+  - Gemma 4 tokenizer tokens: 1 assertion passed  5us
+     SKIP Gemma 4 tokenizer: no vendor/models/gemma-4-26B-A4B-it/tokenizer.json (revision in tests/data/infer-ref/gemma4-tokens/manifest.json)
+  - Gemma 4 template text: 4 assertions passed  3.84ms
+  - Gemma 4 template ids: 1 assertion passed  3us
+     SKIP Gemma 4 tokenizer: no vendor/models/gemma-4-26B-A4B-it/tokenizer.json (revision in tests/data/infer-ref/gemma4-tokens/manifest.json)
+  - Gemma 4 template rules: 19 assertions passed  589us
+  - Gemma 4 small template: 15 assertions passed  934us
+  - Gemma 4 tool call arguments: 20 assertions passed  70us
+  - Gemma 4 parser: 48 assertions passed  507us
+  - Gemma 4 strict json: 25 assertions passed  170.86ms
+  - Gemma 4 request options: 7 assertions passed  111us
+  - Gemma 4 checkpoint chat: no assertion  190us
+     SKIP Gemma 4 26B-A4B chat: no weights in vendor/models/gemma-4-26B-A4B-it (revision in UPSTREAM_BASE)
+  - Gemma 4 gguf tokenizer: 1 assertion passed  7us
+     SKIP Gemma 4 tokenizer: no vendor/models/gemma-4-26B-A4B-it/tokenizer.json (revision in tests/data/infer-ref/gemma4-tokens/manifest.json)
+  - Gemma 4 fixed tokenizers: 1 assertion passed  2us
+     SKIP Gemma 4 tokenizer: no vendor/models/gemma-4-26B-A4B-it/tokenizer.json (revision in tests/data/infer-ref/gemma4-tokens/manifest.json)
+  - Gemma 4 gguf chat: no assertion  585us
+     SKIP Gemma 4 GGUF chat: no vendor/models/gemma-4-26b-a4b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Gemma 4 GGUF chat: no vendor/models/gemma-4-12b-it-q4_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Gemma 4 GGUF chat: no vendor/models/gemma-4-e2b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Gemma 4 GGUF chat: no vendor/models/gemma-4-e2b-it-q4_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Gemma 4 GGUF chat: no vendor/models/gemma-4-e4b-it-q4_0.gguf (revision in UPSTREAM_BASE)
+  Total failed: 0 / 196 - Infer gemma 4 PASSED  183.36ms
+
+ 1.11. Infer qwen 3: 
+  - Tiny forward matches reference: 49 assertions passed  3.11ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00316062832807 cos=0.99999999999993 norm=17.7885358546817/17.7885352733463
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000089406967 maxrel=0.000360463048 cos=0.99999999999992 norm=13.9925594076577/13.9925588577698
+     case1.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00000229477882 maxrel=0.00012030040094 cos=0.99999999999986 norm=23.6743997196054/23.6743995557688
+     case1.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000116601586 maxrel=0.00027999734305 cos=0.99999999999984 norm=18.5071587819716/18.5071585256886
+     case2.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000216066837 maxrel=0.00052660501973 cos=0.99999999999988 norm=29.202424139837/29.2024237083071
+     case2.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000125169754 maxrel=0.00040118871541 cos=0.99999999999986 norm=21.1578776128027/21.1578765267008
+  - Tiny cache equals full pass: 5 assertions passed  3.44ms
+  - Tiny greedy matches reference: 4 assertions passed  4.80ms
+  - Refuses bad input: 18 assertions passed  5.34ms
+  - Tiny long context: 3 assertions passed  32.54ms
+  - Tiny limits and contexts: 10 assertions passed  90.77ms
+  - Tiny prompt reuse: 42 assertions passed  23.12ms
+  - Tiny untied head: 7 assertions passed  755us
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000071525574 maxrel=0.00017719196676 cos=0.99999999999993 norm=14.5247235718083/14.5247228758821
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00316062832807 cos=0.99999999999993 norm=17.7885358546817/17.7885352733463
+  - Arg max ties and nan: 8 assertions passed  288us
+  - Qwen 3 forward matches reference: 1 assertion passed  122us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 greedy matches reference: 1 assertion passed  98us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Tiny Q 8: 13 assertions passed  9.93ms
+  - Qwen 3 Q 8 against reference: 1 assertion passed  262us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Tiny Q 4: 13 assertions passed  9.11ms
+  - Qwen 3 Q 4 against reference: 1 assertion passed  229us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Tiny gguf: 28 assertions passed  8.09ms
+  - Load on all cores: 8 assertions passed  1.03s
+  - Qwen 3 gguf: 1 assertion passed  170us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 gguf Q 4 KM: 1 assertion passed  99us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 gguf Q 51: 1 assertion passed  90us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Decoder families: 20 assertions passed  2.80ms
+  - Tiny moe matches reference: 82 assertions passed  19.22ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000166893005 maxrel=0.00004221365376 cos=0.99999999999988 norm=16.4404498881536/16.440449763756
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000084936619 maxrel=0.000190965754 cos=0.99999999999986 norm=12.6846683638163/12.6846685167917
+     case1.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00000304728746 maxrel=0.00022603954877 cos=0.99999999999982 norm=23.6719437959655/23.6719433016252
+     case1.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000165402889 maxrel=0.00361723667999 cos=0.99999999999984 norm=19.4934896039184/19.4934892252445
+     case2.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000220537186 maxrel=0.00014278711069 cos=0.99999999999987 norm=27.0741607043723/27.074159996827
+     case2.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000125169754 maxrel=0.00029873103927 cos=0.99999999999985 norm=20.1231757139483/20.1231745876539
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00013150982927 cos=0.99999999999989 norm=16.4414442418574/16.4414443129187
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000083446503 maxrel=0.01314437283528 cos=0.99999999999988 norm=12.6869689667665/12.6869689802694
+  - Tiny moe quantized: 19 assertions passed  15.11ms
+     MoE case 0 Q8_0 vs FP32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.04946805536747 maxrel=14.137287476035 cos=0.99971222276495 norm=12.6970492426664/12.6846685167917
+     MoE case 1 Q8_0 vs FP32: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.21287947893143 maxrel=65.1066273917005 cos=0.99910063510801 norm=19.4367001340644/19.4934892252445
+     MoE case 2 Q8_0 vs FP32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.03730249404907 maxrel=9.42008854170797 cos=0.9998256977651 norm=20.1633463817761/20.1231745876539
+  - Tiny moe refused: 10 assertions passed  4.12ms
+  - Route tape replays: 12 assertions passed  4.12ms
+  - Tiny qwen 2 matches reference: 56 assertions passed  6.45ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00002769216315 cos=0.99999999999991 norm=18.7302278081576/18.7302275014312
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000108033419 maxrel=0.00009190006241 cos=0.99999999999991 norm=14.9835835360098/14.9835833652268
+     case1.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00000125169754 maxrel=0.0001403295301 cos=0.99999999999994 norm=25.4108736610117/25.4108732141705
+     case1.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000095367432 maxrel=0.00028341296764 cos=0.99999999999992 norm=18.150235175514/18.1502343705804
+     case2.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000190734863 maxrel=0.00024091511451 cos=0.99999999999989 norm=29.3398320728355/29.3398323243699
+     case2.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000107288361 maxrel=0.00013291886406 cos=0.99999999999988 norm=22.7551575871167/22.7551579540319
+  - Qwen 25 matches reference: 1 assertion passed  126us
+     SKIP Qwen2.5-0.5B: no vendor/models/qwen2.5-0.5b-instruct (tools/infer-ref, make_reference_qwen2.py)
+  - Qwen 25 gguf: 1 assertion passed  83us
+     SKIP Qwen2.5-0.5B: no vendor/models/qwen2.5-0.5b-instruct (tools/infer-ref, make_reference_qwen2.py)
+  - Sliding window matches reference: 116 assertions passed  25.60ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000160932541 maxrel=0.0002248846888 cos=0.99999999999994 norm=18.9680041757902/18.9680037693435
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.0000007674098 maxrel=0.00007906650411 cos=0.99999999999992 norm=14.4377854905495/14.4377849965273
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.0000022649765 maxrel=0.00030130639951 cos=0.99999999999991 norm=31.1920775726971/31.1920767885112
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.0000011920929 maxrel=0.00067314725451 cos=0.99999999999989 norm=24.5732686358293/24.5732682813769
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000403448939 maxrel=0.00056651288664 cos=0.99999999999971 norm=44.3837386275715/44.383738775685
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000181794167 maxrel=0.00228326802425 cos=0.99999999999969 norm=34.0473630131276/34.0473639269231
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000196695328 maxrel=0.00054307184484 cos=0.99999999999989 norm=17.6688208038445/17.6688209093559
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000086426735 maxrel=0.00007244078785 cos=0.99999999999988 norm=13.6791721642305/13.6791724469414
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000214576721 maxrel=0.0016177145466 cos=0.99999999999988 norm=29.5622528669282/29.5622530023855
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.0000011920929 maxrel=0.00124080753776 cos=0.99999999999987 norm=22.3245077303797/22.3245080390508
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000303983688 maxrel=0.0002463837295 cos=0.99999999999982 norm=42.722659925055/42.7226595707296
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000166893005 maxrel=0.00246048566987 cos=0.99999999999982 norm=32.6157564177811/32.6157553450312
+  - Sliding window cache: 745 assertions passed  565.01ms
+  - Kv F 16 cache: 13 assertions passed  1.94ms
+  - Qwen 3 Q 8 kv F 16: 1 assertion passed  149us
+     SKIP Qwen3-0.6B: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Sliding window config: 20 assertions passed  11.80ms
+  - Embedding rows: 11 assertions passed  3.99ms
+  - Stack from checkpoint: 22 assertions passed  8.38ms
+  - Stack with heads: 18 assertions passed  5.75ms
+  - Qwen 3 tts stacks: 1 assertion passed  150us
+     SKIP Qwen3-TTS stacks: no vendor/models/qwen3-tts-12hz-0.6b-customvoice (Hugging Face qwen3-tts-12hz-0.6b-customvoice, revision in tests/data/infer-ref/qwen3-tts-lm)
+  - Gpt oss matches reference: 132 assertions passed  43.68ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000225007534 maxrel=0.00074789236779 cos=0.99999999999978 norm=17.430330221322/17.4303301046065
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000154972076 maxrel=0.00006735196357 cos=0.99999999999978 norm=13.8921883258618/13.8921882210947
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00024565345086 cos=0.99999999999993 norm=30.2974922734912/30.2974912426773
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000095367432 maxrel=0.00068840608465 cos=0.99999999999992 norm=22.7331917102241/22.7331915457154
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000190734863 maxrel=0.00025485461227 cos=0.99999999999994 norm=46.9612607378404/46.9612602764389
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000132620335 maxrel=0.00156361934332 cos=0.99999999999992 norm=38.7671536039025/38.7671533075197
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.0000011920929 maxrel=0.00144602939143 cos=0.99999999999996 norm=19.1568177483137/19.1568170736199
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000071525574 maxrel=0.00066534297662 cos=0.99999999999995 norm=16.2113693298665/16.2113684489773
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000184774399 maxrel=0.00017327777867 cos=0.99999999999994 norm=30.5840276878113/30.5840279802415
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000090897083 maxrel=0.00082077667368 cos=0.99999999999993 norm=25.895957876933/25.8959581953114
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000166893005 maxrel=0.00055106649857 cos=0.99999999999995 norm=45.5850004963608/45.5850007971082
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.0000011920929 maxrel=0.00114147345795 cos=0.99999999999993 norm=36.0148050697257/36.014805708465
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000166893005 maxrel=0.00055106649857 cos=0.99999999999995 norm=45.5850004963608/45.5850007971082
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.0000011920929 maxrel=0.00114147345795 cos=0.99999999999993 norm=36.0148050697257/36.014805708465
+  - Gpt oss quantized: 12 assertions passed  14.42ms
+     gpt-oss case 0 Q8_0 vs FP32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.22382742166519 maxrel=8.33901989575837 cos=0.99765437418988 norm=13.9276956654329/13.8921882210947
+     gpt-oss case 1 Q8_0 vs FP32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.49238842725754 maxrel=57.0369397072509 cos=0.99677897419228 norm=22.6678314459243/22.7331915457154
+     gpt-oss case 2 Q8_0 vs FP32: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.43170747160912 maxrel=113.438710741076 cos=0.99885698549382 norm=38.7184405311948/38.7671533075197
+  - Gpt oss config: 36 assertions passed  47.57ms
+  - Gpt oss mxfp 4: 85 assertions passed  19.51ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.01063021784648 maxrel=3.86461304214822 cos=0.99999483804473 norm=17.2436467507945/17.2451032385278
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00556617975235 maxrel=1.52352316815795 cos=0.99999334506456 norm=11.8988483969032/11.8984167648939
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.01937085390091 maxrel=4.30441657204079 cos=0.99999149082943 norm=29.3495896595107/29.3464135022694
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00979864597321 maxrel=96.819358816824 cos=0.99999223858458 norm=24.3852922459472/24.3784413716685
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.01481461524963 maxrel=3.13932589105092 cos=0.99999613473523 norm=43.8366225071838/43.8386676285921
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00767482817173 maxrel=3.33115614838895 cos=0.9999958020787 norm=33.816572227241/33.8171960017138
+  - Gpt oss 20b: 1 assertion passed  158us
+     SKIP gpt-oss-20b: no vendor/models/gpt-oss-20b (revision in tests/data/infer-ref/gpt-oss-20b/manifest.json)
+  - Gpt oss gguf: 24 assertions passed  17.03ms
+     gpt-oss GGUF case 0 Q8_0 vs BF16: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.03251516399905 maxrel=4.5526292712165 cos=0.99985425304983 norm=12.2781266275192/12.2856525235676
+     gpt-oss GGUF case 1 Q8_0 vs BF16: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.04123175144196 maxrel=36.3226355000979 cos=0.99986876506963 norm=25.1500895490651/25.124075584893
+     gpt-oss GGUF case 2 Q8_0 vs BF16: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.04034912586212 maxrel=46.0530428054994 cos=0.99989260431117 norm=34.8809607963322/34.879113588636
+  - Gemma 4 matches reference: 217 assertions passed  90.17ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000381469727 maxrel=0.00051168311268 cos=0.9999999999996 norm=18.888151529291/18.8881513434861
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00077787263682 cos=0.99999999999963 norm=14.5649301942216/14.5649294577786
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00001800060272 maxrel=0.00352332866282 cos=0.999999999996 norm=30.7871442775054/30.7871430268747
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00001090764999 maxrel=0.0044457663187 cos=0.99999999999625 norm=24.0150480067037/24.0150472449293
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00001406669617 maxrel=0.0019490833318 cos=0.99999999999838 norm=47.0777144422341/47.0777146864644
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000727176666 maxrel=0.00132923748845 cos=0.99999999999836 norm=34.7362601648025/34.7362599526753
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000548362732 maxrel=0.00297709117782 cos=0.99999999999947 norm=17.9536335977377/17.9536343982995
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000303983688 maxrel=0.00012130426289 cos=0.99999999999952 norm=13.0996537214511/13.0996536427505
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00002154707909 maxrel=0.00087672454709 cos=0.99999999999252 norm=28.7365021058207/28.7365032315258
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00001102685928 maxrel=0.00120761491654 cos=0.99999999999306 norm=21.6669557319031/21.6669568657719
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00002419948578 maxrel=0.00140557871406 cos=0.99999999999481 norm=43.2784798630766/43.2784794484376
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00001186132431 maxrel=0.0093181104517 cos=0.99999999999502 norm=32.8602667394888/32.8602657671237
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.0000062584877 maxrel=0.00015679611064 cos=0.99999999999926 norm=19.3429138509678/19.3429133018497
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000393390655 maxrel=0.00022260065912 cos=0.99999999999921 norm=14.0104174327617/14.0104167702687
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000751018524 maxrel=0.009691032239 cos=0.99999999999875 norm=30.6456198992473/30.6456189799293
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000607967377 maxrel=0.00089323185957 cos=0.99999999999863 norm=22.7354414306715/22.7354405502342
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.0000114440918 maxrel=0.00136706761425 cos=0.99999999999826 norm=46.2086501161423/46.2086521183774
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000596046448 maxrel=0.00131700674615 cos=0.99999999999826 norm=35.1621417038418/35.1621414089398
+  - Gemma 4 variants differ: 4 assertions passed  28.10ms
+  - Gemma 4 quantized: 18 assertions passed  13.28ms
+     Gemma 4 case 0 Q8_0 vs FP32 (the same experts): n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.08311304450035 maxrel=33.4933538913476 cos=0.99930228321198 norm=14.5682388546717/14.5649291617706
+     Gemma 4 case 0 Q4_0 vs FP32 (the same experts): n=480 failed=0 nonfinite=0 worst=-1 maxabs=1.39435163140297 maxrel=360.358527296546 cos=0.88646229622232 norm=14.4625574231438/14.5649291617706
+     Gemma 4 case 1 Q8_0 vs FP32 (the same experts): n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.26717540621757 maxrel=43.479521780303 cos=0.99716714336097 norm=23.9547923797659/24.015048807225
+     Gemma 4 case 1 Q4_0 vs FP32 (the same experts): n=1248 failed=0 nonfinite=0 worst=-1 maxabs=2.10561263561249 maxrel=3814.59139784946 cos=0.70513026027325 norm=24.3472423204393/24.015048807225
+     Gemma 4 case 2 Q8_0 vs FP32 (the same experts): n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.64316141605377 maxrel=291.716350371704 cos=0.98904148679294 norm=34.7487228027688/34.7362592789658
+     Gemma 4 case 2 Q4_0 vs FP32 (the same experts): n=2784 failed=0 nonfinite=0 worst=-1 maxabs=1.87264478206634 maxrel=632.791291499284 cos=0.78942852087248 norm=34.6504275129468/34.7362592789658
+  - Gemma 4 refused: 72 assertions passed  15.80ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000381469727 maxrel=0.00051168311268 cos=0.9999999999996 norm=18.888151529291/18.8881513434861
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00077787263682 cos=0.99999999999963 norm=14.5649301942216/14.5649294577786
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000381469727 maxrel=0.00051168311268 cos=0.9999999999996 norm=18.888151529291/18.8881513434861
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00077787263682 cos=0.99999999999963 norm=14.5649301942216/14.5649294577786
+  - Gemma 4 per layer matches reference: 474 assertions passed  304.04ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.0000167042017 maxrel=0.00014155405261 cos=0.9999999999953 norm=18.5228059053523/18.522807286857
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00001321732998 maxrel=0.00038109693013 cos=0.99999999999516 norm=14.3829596227098/14.3829624483816
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000941753387 maxrel=0.00157031953454 cos=0.99999999999796 norm=29.7546004650225/29.754599942401
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.0000074505806 maxrel=0.00078163429024 cos=0.99999999999799 norm=22.5852576544293/22.5852570879487
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00003063678741 maxrel=0.00520375853773 cos=0.99999999999258 norm=44.8615488829161/44.8615472714496
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00001603364944 maxrel=0.02450724857353 cos=0.99999999999297 norm=34.4237951338041/34.4237889829772
+     case3.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.0000067949295 maxrel=0.00058347064374 cos=0.99999999999913 norm=24.4654156191092/24.4654155569546
+     case3.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000303983688 maxrel=0.00405583371797 cos=0.99999999999914 norm=18.5683818715597/18.5683834593558
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000762939453 maxrel=0.00014031202643 cos=0.99999999999825 norm=18.2190668326348/18.2190665428515
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000584125519 maxrel=0.00059009149549 cos=0.99999999999847 norm=13.6802092963709/13.6802095060407
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00002032518387 maxrel=0.00120385153468 cos=0.99999999999321 norm=29.7489418208849/29.7489400573804
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00001281499863 maxrel=0.00080935808224 cos=0.99999999999217 norm=21.8140436957658/21.8140409575408
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00004589557648 maxrel=0.11582902876718 cos=0.99999999997994 norm=43.8482071489154/43.8482056379299
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00002945959568 maxrel=0.02146115086837 cos=0.99999999997679 norm=32.1975256992909/32.1975234896773
+     case3.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00001335144043 maxrel=0.00034945117235 cos=0.99999999999514 norm=24.7280834645976/24.728086569918
+     case3.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000667572021 maxrel=0.00096135204782 cos=0.99999999999493 norm=18.1479066266672/18.1479096028887
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000727176666 maxrel=0.00036725503247 cos=0.99999999999869 norm=16.8787276389819/16.8787276027115
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000420212746 maxrel=0.00045349099424 cos=0.99999999999888 norm=12.9888255710491/12.9888261664914
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000905990601 maxrel=0.00079257638524 cos=0.99999999999875 norm=27.901829678892/27.90182896461
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000555813312 maxrel=0.00087986061435 cos=0.99999999999883 norm=22.0517395405202/22.0517399990582
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00003838539123 maxrel=0.00141817613839 cos=0.99999999999679 norm=41.4022953001243/41.402296143622
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00001922249794 maxrel=0.00465468830691 cos=0.99999999999689 norm=31.9948404117458/31.9948398842211
+     case3.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00001037120819 maxrel=0.00040710291779 cos=0.99999999999813 norm=23.2973137057613/23.2973136462763
+     case3.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000536441803 maxrel=0.00123102145007 cos=0.99999999999822 norm=17.8178823215145/17.8178823432655
+  - Gemma 4 shared tail: 109 assertions passed  243.16ms
+  - Gemma 4 shared tail embeds: 12 assertions passed  18.77ms
+  - Gemma 4 per layer gguf: 152 assertions passed  63.92ms
+     Gemma 4 ple GGUF BF16 vs folder: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0 maxrel=0 cos=1 norm=34.4237951338041/34.4237951338041
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.0000167042017 maxrel=0.00014155405261 cos=0.9999999999953 norm=18.5228059053523/18.522807286857
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00001321732998 maxrel=0.00038109693013 cos=0.99999999999516 norm=14.3829596227098/14.3829624483816
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000941753387 maxrel=0.00157031953454 cos=0.99999999999796 norm=29.7546004650225/29.754599942401
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.0000074505806 maxrel=0.00078163429024 cos=0.99999999999799 norm=22.5852576544293/22.5852570879487
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00003063678741 maxrel=0.00520375853773 cos=0.99999999999258 norm=44.8615488829161/44.8615472714496
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00001603364944 maxrel=0.02450724857353 cos=0.99999999999297 norm=34.4237951338041/34.4237889829772
+     case3.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.0000067949295 maxrel=0.00058347064374 cos=0.99999999999913 norm=24.4654156191092/24.4654155569546
+     case3.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000303983688 maxrel=0.00405583371797 cos=0.99999999999914 norm=18.5683818715597/18.5683834593558
+     Gemma 4 ple32 GGUF Q8_0 case 0 vs Q8_0 at load: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.39090105891228 maxrel=125.451051248784 cos=0.98850449179153 norm=13.7136333443348/13.7127765481478
+     Gemma 4 ple32 GGUF Q8_0 case 1 vs Q8_0 at load: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.69456857442856 maxrel=86.7620634993433 cos=0.96789383931079 norm=22.0457258464083/21.8034766489452
+     Gemma 4 ple32 GGUF Q8_0 case 2 vs Q8_0 at load: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=1.70346167683601 maxrel=969.740642567664 cos=0.93582468984417 norm=32.1443064099894/32.3649243412801
+     Gemma 4 ple32 GGUF Q8_0 case 3 vs Q8_0 at load: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.63085854053497 maxrel=279.782102839377 cos=0.97937801996785 norm=18.1752612317786/18.2369874275226
+     Gemma 4 ple32 0 per-layer inputs: n=7424 failed=0 nonfinite=0 worst=-1 maxabs=0.03787183761597 maxrel=10.2302222468284 cos=0.99997669750342 norm=66.500133070355/66.4950152550369
+     Gemma 4 ple32 1 per-layer inputs: n=7424 failed=0 nonfinite=0 worst=-1 maxabs=0.34632554650307 maxrel=326.750275949284 cos=0.99688145737168 norm=66.5043725292899/66.4950152550369
+     Gemma 4 ple32 2 per-layer inputs: n=7424 failed=0 nonfinite=0 worst=-1 maxabs=0.09047132730484 maxrel=154.075384170578 cos=0.99932823406028 norm=66.503695697373/66.4950152550369
+  - Gemma 4 checkpoints: no assertion  503us
+     SKIP gemma-4-26B-A4B-it: no weights in vendor/models/gemma-4-26B-A4B-it (revision in UPSTREAM_BASE)
+     SKIP gemma-4-31B-it: no weights in vendor/models/gemma-4-31B-it (revision in UPSTREAM_BASE)
+     SKIP gemma-4-12B-it: no weights in vendor/models/gemma-4-12B-it (revision in UPSTREAM_BASE)
+     SKIP gemma-4-E2B-it: no weights in vendor/models/gemma-4-E2B-it (revision in UPSTREAM_BASE)
+     SKIP gemma-4-E4B-it: no weights in vendor/models/gemma-4-E4B-it (revision in UPSTREAM_BASE)
+  - Gemma 4 tiny gguf: 165 assertions passed  55.22ms
+     Gemma 4  GGUF BF16 vs folder: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000074505806 maxrel=0.0002757171661 cos=0.99999999999997 norm=34.7362600331981/34.7362601648025, same bits 0
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000357627869 maxrel=0.00017166609221 cos=0.99999999999959 norm=18.8881514628838/18.8881513434861
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00077787263682 cos=0.99999999999961 norm=14.5649300117516/14.5649294577786
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00001788139343 maxrel=0.00365300868091 cos=0.99999999999596 norm=30.7871441935519/30.7871430268747
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.0000107139349 maxrel=0.00496580548022 cos=0.99999999999619 norm=24.0150480367632/24.0150472449293
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00001382827759 maxrel=0.0019490833318 cos=0.99999999999838 norm=47.0777145843827/47.0777146864644
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000709295273 maxrel=0.00156759034166 cos=0.99999999999835 norm=34.7362600331981/34.7362599526753
+     Gemma 4  GGUF Q8_0 case 0 vs Q8_0 at load: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.08176815509796 maxrel=6.58441830369199 cos=0.99923652657445 norm=14.5577074678232/14.5711420736783
+     Gemma 4  GGUF Q8_0 case 1 vs Q8_0 at load: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.40604740381241 maxrel=504.620251132741 cos=0.99263869533199 norm=24.0142728738483/24.0022766308829
+     Gemma 4  GGUF Q8_0 case 2 vs Q8_0 at load: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.68423466198146 maxrel=1157.63477060683 cos=0.99142765334289 norm=34.7825336424478/34.7513066034375
+     Gemma 4 dense GGUF BF16 vs folder: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0 maxrel=0 cos=1 norm=32.8602667394888/32.8602667394888, same bits 1
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000548362732 maxrel=0.00297709117782 cos=0.99999999999947 norm=17.9536335977377/17.9536343982995
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000303983688 maxrel=0.00012130426289 cos=0.99999999999952 norm=13.0996537214511/13.0996536427505
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00002154707909 maxrel=0.00087672454709 cos=0.99999999999252 norm=28.7365021058207/28.7365032315258
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00001102685928 maxrel=0.00120761491654 cos=0.99999999999306 norm=21.6669557319031/21.6669568657719
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00002419948578 maxrel=0.00140557871406 cos=0.99999999999481 norm=43.2784798630766/43.2784794484376
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00001186132431 maxrel=0.0093181104517 cos=0.99999999999502 norm=32.8602667394888/32.8602657671237
+     Gemma 4 dense GGUF Q8_0 case 0 vs Q8_0 at load: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.18936175107956 maxrel=11.3778478489225 cos=0.99750201937112 norm=13.1429796892947/13.0827436417814
+     Gemma 4 dense GGUF Q8_0 case 1 vs Q8_0 at load: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.62710177898407 maxrel=75.4182847087584 cos=0.98364170297056 norm=21.7519470508622/21.8836701142409
+     Gemma 4 dense GGUF Q8_0 case 2 vs Q8_0 at load: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.46944764256477 maxrel=229.644129397848 cos=0.99085816707618 norm=32.5866173800207/32.7358000172961
+  - Gemma 4 gguf refused: 15 assertions passed  2.15ms
+  - Gemma 4 gguf checkpoints: no assertion  427us
+     SKIP gemma-4-26b-a4b-it-q8_0.gguf: no vendor/models/gemma-4-26b-a4b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP gemma-4-31b-it-q8_0.gguf: no vendor/models/gemma-4-31b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP gemma-4-12b-it-q8_0.gguf: no vendor/models/gemma-4-12b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP gemma-4-e2b-it-q8_0.gguf: no vendor/models/gemma-4-e2b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP gemma-4-e4b-it-q8_0.gguf: no vendor/models/gemma-4-e4b-it-q8_0.gguf (revision in UPSTREAM_BASE)
+  Total failed: 0 / 2,891 - Infer qwen 3 PASSED  2.88s
+
+ 1.12. Infer qwen 35: 
+  - Tiny matches reference: 78 assertions passed  34.20ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000655651092 maxrel=0.00027391786097 cos=0.99999999999933 norm=17.4354402199923/17.4354400968099
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000405311584 maxrel=0.0003474060719 cos=0.99999999999925 norm=13.0323092797207/13.0323086785096
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000917911529 maxrel=0.00943531909148 cos=0.99999999999775 norm=27.117077147701/27.1170748884486
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000667572021 maxrel=0.01239885325921 cos=0.99999999999778 norm=20.8687155266234/20.8687128775716
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000894069672 maxrel=0.47368413893729 cos=0.99999999999827 norm=41.3974621728013/41.3974623761794
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000548362732 maxrel=0.00971175189082 cos=0.99999999999843 norm=32.713331020234/32.7133336176644
+  - Tiny text layout: 81 assertions passed  46.96ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000256299972 maxrel=0.00050039576605 cos=0.9999999999998 norm=18.23744009744/18.2374399415302
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000212341547 maxrel=0.00012056909894 cos=0.99999999999982 norm=15.3058661909086/15.3058661369211
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00001360476017 maxrel=0.00114511655389 cos=0.9999999999985 norm=28.9118447256383/28.9118434246862
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000530481338 maxrel=0.00037867179676 cos=0.99999999999854 norm=23.1501531263538/23.1501561111195
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00001037120819 maxrel=0.00286798892459 cos=0.99999999999851 norm=43.5545356070715/43.5545357235857
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000387430191 maxrel=0.01241087693717 cos=0.99999999999856 norm=34.1766703584471/34.1766694025292
+  - Tiny linear only: 67 assertions passed  21.67ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000941753387 maxrel=0.00062581815007 cos=0.99999999999865 norm=18.6493579639562/18.6493580897857
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000711530447 maxrel=0.00028734163516 cos=0.99999999999839 norm=14.4774252127089/14.4774247438615
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000607967377 maxrel=0.00078991048249 cos=0.99999999999907 norm=30.3803329418191/30.3803333415748
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000410526991 maxrel=0.00098129587497 cos=0.99999999999903 norm=23.9590826866267/23.9590832883901
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00001290440559 maxrel=0.00376534333819 cos=0.99999999999887 norm=45.4480149107611/45.4480160376355
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000840425491 maxrel=0.00269016509887 cos=0.99999999999874 norm=35.2801909706659/35.280191305743
+  - Recurrent state: 12 assertions passed  14.41ms
+  - Checkpoints: 145 assertions passed  56.30ms
+  - Tiny quantized: 12 assertions passed  5.27ms
+     Qwen3.5 tiny case 0 Q8_0 vs FP32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.23141029477119 maxrel=98.2350625615071 cos=0.99746173546506 norm=13.1079645888151/13.0323101231551
+     Qwen3.5 tiny case 1 Q8_0 vs FP32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.27088439464569 maxrel=460.120524562864 cos=0.99658627344969 norm=20.8473016990438/20.8687149261025
+     Qwen3.5 tiny case 2 Q8_0 vs FP32: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.28212369978428 maxrel=595.651847213525 cos=0.99579753137975 norm=32.7660253596337/32.7133304319276
+     Qwen3.5 tiny case 0 Q4_0 vs FP32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=1.59335625171661 maxrel=585.893012793477 cos=0.8482886454525 norm=13.3971384214933/13.0323101231551
+     Qwen3.5 tiny case 1 Q4_0 vs FP32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=1.77136009931564 maxrel=1154.27482113104 cos=0.78818506540275 norm=21.1884111274431/20.8687149261025
+     Qwen3.5 tiny case 2 Q4_0 vs FP32: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=2.62929618358612 maxrel=2124.95032352327 cos=0.75339206199236 norm=31.9530087706316/32.7133304319276
+  - Refused: 20 assertions passed  6.17ms
+  - Rope forms: 7 assertions passed  15.55ms
+  - Qwen 35 real: 1 assertion passed  119us
+     SKIP Qwen3.5-0.8B: no vendor/models/qwen3.5-0.8b (revision in tests/data/infer-ref/qwen35-0.8b/manifest.json)
+  - Tiny gguf: 174 assertions passed  108.98ms
+     Qwen3.5  GGUF BF16 vs folder: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000062584877 maxrel=0.00036601596526 cos=0.99999999999997 norm=32.7133312932295/32.713331020234, same bits 0
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000661611557 maxrel=0.00025430040143 cos=0.99999999999932 norm=17.4354402264337/17.4354400968099
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000417232513 maxrel=0.00040041570929 cos=0.99999999999924 norm=13.0323093534501/13.0323086785096
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000919401646 maxrel=0.00999332420174 cos=0.99999999999776 norm=27.1170770410462/27.1170748884486
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000667572021 maxrel=0.01000382282673 cos=0.9999999999978 norm=20.8687154424888/20.8687128775716
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000888109207 maxrel=0.57894731706371 cos=0.99999999999832 norm=41.397462227641/41.3974623761794
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000530481338 maxrel=0.00957918858928 cos=0.99999999999848 norm=32.7133312932295/32.7133336176644
+     Qwen3.5  GGUF Q8_0 case 0 vs F32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.27297249436378 maxrel=24.183184402664 cos=0.99552068184456 norm=13.0639669030885/13.0323092797207
+     Qwen3.5  GGUF Q8_0 case 1 vs F32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.26751643419266 maxrel=696.495223567705 cos=0.99569407770418 norm=20.8569598076503/20.8687155266234
+     Qwen3.5  GGUF Q8_0 case 2 vs F32: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.36166247725487 maxrel=337.049294291303 cos=0.99369743968815 norm=32.7219419852228/32.713331020234
+     Qwen3.5 text GGUF BF16 vs folder: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000132620335 maxrel=0.0013453230963 cos=0.9999999999999 norm=34.1766699820303/34.1766703584471, same bits 0
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000214576721 maxrel=0.00056973371239 cos=0.99999999999983 norm=18.2374403082672/18.2374399415302
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000188499689 maxrel=0.00006801333786 cos=0.99999999999984 norm=15.3058659507111/15.3058661369211
+     case1.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00001019239426 maxrel=0.00078115376641 cos=0.99999999999868 norm=28.9118446307902/28.9118434246862
+     case1.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000584125519 maxrel=0.00046291069211 cos=0.9999999999987 norm=23.1501535003976/23.1501561111195
+     case2.norm: n=1856 failed=0 nonfinite=0 worst=-1 maxabs=0.00000965595245 maxrel=0.00313068426954 cos=0.99999999999847 norm=43.554535510685/43.5545357235857
+     case2.logits: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.00000482052565 maxrel=0.01108225048026 cos=0.99999999999852 norm=34.1766699820303/34.1766694025292
+     Qwen3.5 text GGUF Q8_0 case 0 vs F32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.17202971130609 maxrel=4.72238724897257 cos=0.99849354569132 norm=15.3726575286574/15.3058661909086
+     Qwen3.5 text GGUF Q8_0 case 1 vs F32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.2235697209835 maxrel=23.3423755549615 cos=0.99686722319431 norm=23.1299637209699/23.1501531263538
+     Qwen3.5 text GGUF Q8_0 case 2 vs F32: n=2784 failed=0 nonfinite=0 worst=-1 maxabs=0.29133701324463 maxrel=785.693657077183 cos=0.99623937467819 norm=34.1500761364785/34.1766703584471
+  - Gguf refused: 11 assertions passed  1.16ms
+  - Qwen 35 gguf: 3 assertions passed  3.06ms
+     SKIP Qwen3.5-0.8B GGUF: no vendor/models/qwen3.5-0.8b-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Qwen3.5-0.8B GGUF: no vendor/models/qwen3.5-0.8b-q4_0.gguf (revision in UPSTREAM_BASE)
+  - Qwen 38 gguf: 1 assertion passed  6.20ms
+     SKIP Qwen3.8-27B GGUF: no vendor/models/qwen3.8-27b-q8_0.gguf (revision in UPSTREAM_BASE)
+     SKIP Qwen3.8-27B GGUF: no vendor/models/qwen3.8-27b-q4_k_m.gguf (revision in UPSTREAM_BASE)
+  Total failed: 0 / 612 - Infer qwen 35 PASSED  321.56ms
+
+ 1.13. Infer qwen 35 chat: 
+  - Qwen 35 tokenizer pipeline: 16 assertions passed  2.08ms
+  - Qwen 35 split matches reference: 3 assertions passed  12.36ms
+  - Qwen 35 ids match reference: 1 assertion passed  3us
+     SKIP Qwen3.5 tokenizer: no vendor/models/qwen3.5-0.8b/tokenizer.json (revision in tests/data/infer-ref/qwen35-tokens/manifest.json)
+  - Qwen 35 template text: 4 assertions passed  2.18ms
+  - Qwen 35 template ids: 1 assertion passed  3us
+     SKIP Qwen3.5 tokenizer: no vendor/models/qwen3.5-0.8b/tokenizer.json (revision in tests/data/infer-ref/qwen35-tokens/manifest.json)
+  - Qwen 35 template rules: 9 assertions passed  504us
+  - Qwen 35 tool call arguments: 56 assertions passed  242us
+  - Qwen 35 call round trip: 5 assertions passed  449us
+  - Qwen 35 parser: 25 assertions passed  425us
+  - Qwen 35 strict json: 41 assertions passed  42.42ms
+  - Qwen 35 request options: 5 assertions passed  483us
+  - Qwen 35 chat: 1 assertion passed  120us
+     SKIP Qwen3.5-0.8B chat: no vendor/models/qwen3.5-0.8b
+  - Qwen 35 gguf tokenizer: 1 assertion passed  7us
+     SKIP Qwen3.5 tokenizer: no vendor/models/qwen3.5-0.8b/tokenizer.json (revision in tests/data/infer-ref/qwen35-tokens/manifest.json)
+  - Qwen 35 gguf chat: 1 assertion passed  90us
+     SKIP Qwen3.5-0.8B GGUF chat: no vendor/models/qwen3.5-0.8b-q8_0.gguf
+  Total failed: 0 / 169 - Infer qwen 35 chat PASSED  61.59ms
+
+ 1.14. Infer qwen 38 chat: 
+  - Qwen 38 template text: 4 assertions passed  2.54ms
+  - Qwen 38 template ids: 1 assertion passed  2us
+     SKIP Qwen3.8 ids: no vendor/models/qwen3.5-0.8b/tokenizer.json (the tokenizer of Qwen3.8 without its audio tokens)
+  - Qwen 38 template rules: 31 assertions passed  2.68ms
+  - Qwen 38 parser: 13 assertions passed  463us
+  - Qwen 38 parser matches reference: 1 assertion passed  3us
+     SKIP Qwen3.8 ids: no vendor/models/qwen3.5-0.8b/tokenizer.json (the tokenizer of Qwen3.8 without its audio tokens)
+  Total failed: 0 / 50 - Infer qwen 38 chat PASSED  5.81ms
+
+ 1.15. Infer llm native: 
+  - Parser plain text: 19 assertions passed  28us
+  - Parser thinking: 9 assertions passed  28us
+  - Parser tool calls: 18 assertions passed  24us
+  - Parser malformed and cut: 16 assertions passed  26us
+  - Parser invalid utf 8 and controls: 7 assertions passed  45us
+  - Tool call json: 30 assertions passed  70us
+  - Chat prompt: 57 assertions passed  179us
+  - Decode on tiny model: 21 assertions passed  271.08ms
+  - Prompt cache: 27 assertions passed  16.11ms
+  - Qwen 3 chat client: 1 assertion passed  159us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 agent loop: 1 assertion passed  93us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 chat client Q 8: 1 assertion passed  86us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Sampler draws: 25 assertions passed  2.74s
+  - Sampling settings: 19 assertions passed  1.73ms
+  - Qwen 3 sampling: 1 assertion passed  148us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 3 chat client gguf: 1 assertion passed  109us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Native families: 16 assertions passed  30us
+  - Qwen 3 moe chat client gguf: 1 assertion passed  100us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  - Qwen 25 chat client: 1 assertion passed  102us
+     SKIP Qwen2.5 client: no vendor/models/qwen2.5-0.5b-instruct
+  - Qwen 3 structured output: 1 assertion passed  97us
+     SKIP native client: no vendor/models/qwen3-0.6b (tools/infer-ref, make_reference_qwen3.py)
+  Total failed: 0 / 273 - Infer llm native PASSED  3.03s
+
+ 1.16. Infer vulkan: 
+  - Add matches cpu: 4 assertions passed  481.59ms
+     Vulkan device: AMD Radeon RX 9060 XT (type 2, vendor 1002)
+  - Refuses misuse: 4 assertions passed  788us
+  - Upload download: 2 assertions passed  3.74ms
+  - Binds at offset: 9 assertions passed  2.84ms
+  - Profiles batches: 1 assertion passed  1.23ms
+  - Linear matches reference: 1,718 assertions passed  5.26s
+     Vulkan subgroups: 64 invocations
+  - Linear in parts: 21 assertions passed  56.53ms
+  - Tiny qwen 3 matches cpu: 25 assertions passed  810.79ms
+  - Attention ranges match cpu: 70 assertions passed  438.28ms
+  - Qwen 3 gguf matches cpu: 3 assertions passed  271us
+     SKIP Qwen3-0.6B on the device: no vendor/models/qwen3-0.6b-q4_k_m.gguf
+     SKIP Qwen3-0.6B on the device: no vendor/models/qwen3-0.6b-q8_0.gguf
+     SKIP Qwen3-0.6B on the device: no vendor/models/qwen3-0.6b-q5_1.gguf
+  - Native client on device: 1 assertion passed  137us
+     SKIP the native client on the device: no vendor/models/qwen3-0.6b-q8_0.gguf
+  - Tiny moe matches cpu: 60 assertions passed  726.28ms
+  - Qwen 3 moe gguf matches cpu: no assertion  354us
+     SKIP Qwen3-30B-A3B on the device: no vendor/models/qwen3-30b-a3b-q4_k_m.gguf
+  - Tiny qwen 2 matches cpu: 19 assertions passed  253.35ms
+  - Linear ids matches reference: 88 assertions passed  120.52ms
+  - Qwen 25 gguf matches cpu: 3 assertions passed  5.54ms
+     SKIP Qwen2.5 on the device: no vendor/models/qwen2.5-0.5b-instruct-q8_0.gguf
+     SKIP Qwen2.5 on the device: no vendor/models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+  - Embedding rows on device: 6 assertions passed  77.57ms
+  - Qwen 3 tts on device: 1 assertion passed  281us
+     SKIP Qwen3-TTS on the device: no vendor/models/qwen3-tts-12hz-0.6b-customvoice
+  - Normed row on device: 11 assertions passed  126.88ms
+  - Stack heads on device: 8 assertions passed  66.13ms
+  - Forget weights serves new: 8 assertions passed  72.81ms
+  - Sliding window matches cpu: 140 assertions passed  640.89ms
+  - Gpt oss matches cpu: 128 assertions passed  1.29s
+  - Gpt oss 20b on device: 1 assertion passed  482us
+     SKIP gpt-oss-20b on the device: no vendor/models/gpt-oss-20b and gpt-oss-20b-mxfp4.gguf
+  - Qwen 38 on device: 1 assertion passed  37.25ms
+     SKIP Qwen3.8-27B on the device: no vendor/models/qwen3.8-27b-q4_k_m.gguf
+     SKIP Qwen3.8-27B on the device: no vendor/models/qwen3.8-27b-q8_0.gguf
+  - Route matches host: 5 assertions passed  77.93ms
+  - Delta rule matches cpu: 10 assertions passed  61.84ms
+  - Qwen 35 matches cpu: 170 assertions passed  1.54s
+     Qwen3.5 2 prompt: n=28800 failed=0 nonfinite=0 worst=-1 maxabs=0.53421187400818 maxrel=543.402380952381 cos=0.99760751530529 norm=103.787653053233/103.820482374921
+     Qwen3.5 6 prompt: n=28800 failed=0 nonfinite=0 worst=-1 maxabs=0.47218704223633 maxrel=2357.98609375 cos=0.99736516547016 norm=108.852256446395/108.8183417666
+  - Qwen 35 on device: 1 assertion passed  172us
+     SKIP Qwen3.5-0.8B on the device: no vendor/models/qwen3.5-0.8b
+  - Gemma 4 ops match cpu: 60 assertions passed  550.13ms
+     AMD Radeon RX 9060 XT packHalf2x16: of 2009 values where the roundings differ, 0 rounded to nearest even, 2009 truncated
+  - Row norms match cpu: 36 assertions passed  74.71ms
+  - Gemma 4 matches cpu: 235 assertions passed  1.88s
+     Gemma 4 Q8_0 at load prompt: n=28800 failed=7 nonfinite=0 worst=6108 maxabs=0.82539363205433 maxrel=13037.4726027397 cos=0.99188904016954 norm=111.886802625271/112.052694482563
+     Gemma 4 Q8_0 GGUF prompt: n=28800 failed=4 nonfinite=0 worst=28699 maxabs=0.64535290002823 maxrel=16088.0523415978 cos=0.99328718774911 norm=111.919119882158/111.918741876237
+     Gemma 4 dense Q8_0 GGUF prompt: n=28800 failed=5 nonfinite=0 worst=10979 maxabs=0.73234048485756 maxrel=2787.40884476534 cos=0.98516126480062 norm=103.322246449808/103.361042125673
+     Gemma 4 gate/up of 850 bytes GGUF prompt: n=28800 failed=15 nonfinite=0 worst=25686 maxabs=1.07152435183525 maxrel=1076.49892447419 cos=0.98635009526772 norm=79.6762724024903/79.7484995621873
+  - Gemma 4 per layer matches cpu: 218 assertions passed  1.83s
+     Gemma 4 ple32 Q8_0 GGUF prompt: n=28800 failed=133 nonfinite=0 worst=23428 maxabs=1.29494109749794 maxrel=15167.0802997859 cos=0.96206100484998 norm=106.980769945174/107.119862807029
+     Gemma 4 ple32 Q4_0 GGUF prompt: n=28800 failed=222 nonfinite=0 worst=6744 maxabs=1.37643885612488 maxrel=10409.1666666667 cos=0.95157241963611 norm=105.829396893709/105.619879115318
+     Gemma 4 ple32 Q8_0 at load prompt: n=28800 failed=196 nonfinite=0 worst=11026 maxabs=1.57637006044388 maxrel=6652.48945518453 cos=0.95706429103727 norm=106.994165687885/107.114444875224
+     Gemma 4 ple32 Q4_0 at load prompt: n=28800 failed=185 nonfinite=0 worst=20213 maxabs=1.45990872383118 maxrel=40030.863583815 cos=0.95392867143998 norm=106.53882983568/106.579827016629
+  - Gemma 4 shared tail: 76 assertions passed  1.56s
+     Gemma 4 ple chunks of 100: tail 0.00000017689201 CPU 0.00000337568914
+     Gemma 4 ple chunks of 3: tail 0.00000032763678 CPU 0.00000619778976
+     Gemma 4 ple chunks of 13: tail 0 CPU 0.00000447336769
+     Gemma 4 ple KvF16 chunks of 100: tail 0.00000046447081 CPU 0.00476468035737
+     Gemma 4 ple KvF16 chunks of 3: tail 0.00000032745478 CPU 0.01820886306196
+     Gemma 4 ple KvF16 chunks of 13: tail 0 CPU 0.01826781391466
+     Gemma 4 ple32 chunks of 100: tail 0.00000037986638 CPU 0.00000756028101
+     Gemma 4 ple32 chunks of 3: tail 0.00000039566378 CPU 0.00001297779555
+     Gemma 4 ple32 chunks of 13: tail 0 CPU 0.000008074727
+     Gemma 4 ple-k chunks of 100: tail 0.00000035526566 CPU 0.00000284212769
+     Gemma 4 ple-k chunks of 3: tail 0.00000033069097 CPU 0.00000316815235
+     Gemma 4 ple-k chunks of 13: tail 0 CPU 0.00000369667605
+     Gemma 4 ple split keys chunks of 100: tail 0.00000026158761 CPU 0.00000359683296
+     Gemma 4 ple split keys chunks of 3: tail 0.00000037469143 CPU 0.00000471235841
+     Gemma 4 ple split keys chunks of 13: tail 0.00000071935386 CPU 0.00000319923019
+  - Gemma 4 shared tail embeds: 11 assertions passed  239.94ms
+     Gemma 4 normed rows: tail 0.00000029582225 CPU 0.00000365069119
+  - Gemma 4 on device: no assertion  32.21ms
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-12b-it-q8_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-26b-a4b-it-q8_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-12b-it-q4_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-e2b-it-q8_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-e4b-it-q8_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-e2b-it-q4_0.gguf
+     SKIP Gemma 4 on the device: no vendor/models/gemma-4-e4b-it-q4_0.gguf
+  Total failed: 0 / 3,154 - Infer vulkan PASSED  18.49s
+
+ 1.17. Infer cuda: 
+  - Add matches cpu: 2 assertions passed  1.69ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Refuses misuse: 2 assertions passed  1.61ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Upload download: 2 assertions passed  1.53ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Graph runs capture: 2 assertions passed  1.59ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Linear matches reference: 2 assertions passed  1.45ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Ops match cpu: 2 assertions passed  1.42ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Tiny qwen 3 matches cpu: 2 assertions passed  1.41ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Tiny head dim 256 matches cpu: 2 assertions passed  1.39ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 3 gguf matches cpu: 2 assertions passed  1.40ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Native client on device: 2 assertions passed  1.37ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Tiny moe matches cpu: 2 assertions passed  1.35ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 3 moe gguf matches cpu: 2 assertions passed  1.37ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Tiny qwen 2 matches cpu: 2 assertions passed  1.29ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Linear ids matches reference: 2 assertions passed  1.28ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 25 gguf matches cpu: 2 assertions passed  1.29ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Embedding rows on device: 2 assertions passed  1.26ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 3 tts on device: 2 assertions passed  1.25ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Normed row on device: 2 assertions passed  1.26ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Stack heads on device: 2 assertions passed  1.26ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Forget weights serves new: 2 assertions passed  1.26ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Sliding window matches cpu: 2 assertions passed  1.25ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gpt oss matches cpu: 2 assertions passed  1.24ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gpt oss 20b on device: 2 assertions passed  1.25ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 38 on device: 2 assertions passed  1.25ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Route matches host: 2 assertions passed  1.23ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Delta net ops match cpu: 2 assertions passed  1.26ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 35 matches cpu: 2 assertions passed  1.23ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Qwen 35 on device: 2 assertions passed  1.23ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gemma 4 matches cpu: 2 assertions passed  1.23ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gemma 4 per layer matches cpu: 2 assertions passed  1.22ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gemma 4 shared tail: 2 assertions passed  1.25ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gemma 4 shared tail embeds: 2 assertions passed  1.24ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  - Gemma 4 on device: 2 assertions passed  1.22ms
+     SKIP CUDA: no driver or no device (nvcuda.dll)
+  Total failed: 0 / 66 - Infer cuda PASSED  46.51ms
+
+
+Software version tested: 1.0 (2026-12-11 17:26:42)
+Generated with: Delphi 13.2 Florence 64 bit Win compiler
+
+Time elapsed for all tests: 27.10s
+Performed 11 Dec 2026, 17:27:10 by <user> on <machine>
+
+Total assertions failed for all test suits:  0 / 11,498
+! All tests passed successfully.
