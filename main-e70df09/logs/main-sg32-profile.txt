@@ -1,0 +1,13 @@
+power throttling: off
+backend: fast, 22 threads, Q8_0 kernel avx2, exact 0, tiled attention 1
+loaded in 215 ms: 28 layers, hidden 1024, vocab 151936, weights Q8_0, peak 668 MB
+attention: split keys 64, split groups 2048, attndec.comp 0 (256 groups, from 512 keys)
+flashcm.comp available: 1, enabled: 1 (split keys 256, split groups 1024)
+KV cache in half floats: 1, experts chosen on the device: 0
+vulkan: AMD Radeon RX 9060 XT (type 2), weights uploaded in 2151 ms, peak 744 MB
+vulkan matrix units (f16 x f16 -> f32): 1, 18 products listed
+prefill: 512 tokens in 40 ms = 12545.0224193272 tokens/s
+  1 batches, host recording 0.365 ms, submit and wait 38.468 ms; GPU 38.646 ms: linear 25.04 ms (64 pct, 169 x), flashcm 5.936 ms (15 pct, 28 x), splitsum 1.999 ms (5 pct, 140 x), attnmerge 1.6 ms (4 pct, 28 x), qkrope 1.514 ms (3 pct, 28 x), addnorm 1.133 ms (2 pct, 55 x), swiglu 0.939 ms (2 pct, 28 x), copy 0.454 ms (1 pct, 4 x), rmsnorm 0.019 ms (0 pct, 2 x), add 0.009 ms (0 pct, 1 x)
+decode: 128 tokens in 627 ms = 204.017877066478 tokens/s (4.90153125 ms/token)
+  128 batches, host recording 35.271 ms, submit and wait 488.885 ms; GPU 508.657 ms: linear 314.555 ms (61 pct, 14464 x), attention 133.457 ms (26 pct, 3584 x), addnorm 17.836 ms (3 pct, 7040 x), attnmerge 13.646 ms (2 pct, 3584 x), qkrope 12.298 ms (2 pct, 3584 x), copy 11.789 ms (2 pct, 512 x), swiglu 4.292 ms (0 pct, 3584 x), rmsnorm 0.625 ms (0 pct, 256 x), add 0.156 ms (0 pct, 128 x)
+context: 640 tokens, peak 747 MB, tokens hash 1629078066 / -464837137

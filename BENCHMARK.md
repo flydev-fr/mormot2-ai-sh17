@@ -1,5 +1,7 @@
 # mormot2-ai v0.1.0 vs llama.cpp: Vulkan on an AMD Radeon RX 9060 XT
 
+Update 2026-12-14: main (e70df09) with and without required subgroups of 32 is in [main-e70df09/RESULTS.md](main-e70df09/RESULTS.md).
+
 Qwen3-0.6B Q8_0, one GGUF file for both engines, Windows 11 x64.
 Measured on 2026-12-11. Everything here comes from `run-bench.ps1` in this folder, run once from start to end (`logs/run-bench-console.log`).
 

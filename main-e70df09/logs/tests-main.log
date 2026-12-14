@@ -1,0 +1,2 @@
+>>> infer.tests (x86_64-win64, Delphi 37.0)
+PASS: infer.tests - Total assertions failed for all test suits:  0 / 12,975 (Log: <bench-main>\src\main\bin\delphi\infer.tests.log)
