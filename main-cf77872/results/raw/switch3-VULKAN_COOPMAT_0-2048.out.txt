@@ -1,0 +1,11 @@
+power throttling: off
+backend: fast, 22 threads, Q8_0 kernel avx2, exact 0, tiled attention 1
+loaded in 216 ms: 28 layers, hidden 1024, vocab 151936, weights Q8_0, peak 667 MB
+attention: split keys 64, split groups 2048, attndec.comp 0 (256 groups, from 512 keys)
+flashcm.comp available: 0, enabled: 0 (split keys 256, split groups 1024)
+KV cache in half floats: 1, experts chosen on the device: 0
+vulkan: AMD Radeon RX 9060 XT (type 2), weights uploaded in 200 ms, peak 692 MB
+vulkan matrix units (f16 x f16 -> f32): 0, 0 products listed, subgroups of 64 (0 on the units), products may use them: 0
+prefill: 2048 tokens in 548 ms = 3735.50848879712 tokens/s
+decode: 8 tokens in 39 ms = 202.142712755205 tokens/s (4.947 ms/token)
+context: 2056 tokens, peak 698 MB, tokens hash 119753831 / 119753831

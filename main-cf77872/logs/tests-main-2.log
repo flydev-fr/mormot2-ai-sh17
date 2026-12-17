@@ -1,0 +1,32 @@
+>>> infer.tests (x86_64-win64, Delphi 37.0)
+FAIL: infer.tests (rc=1) - full log: <bench-main>\src\main\bin\delphi\infer.tests.log
+  Total failed: 0 / 174 - Infer reference PASSED  35.52ms
+  Total failed: 0 / 199 - Infer engine PASSED  6.26ms
+  Total failed: 0 / 62 - Infer xlmr PASSED  7.35ms
+  Total failed: 0 / 4 - Infer tokenizer PASSED  379us
+     Q5_1 linear against ggml: n=18 failed=0 nonfinite=0 worst=-1 maxabs=0.00135040283203 maxrel=0.00008299079617 cos=0.99999999932599 norm=86.3658104492217/86.3652587964401
+  Total failed: 0 / 257 - Infer gguf PASSED  100.03ms
+  Total failed: 0 / 2,728 - Infer fast PASSED  1.17s
+  Total failed: 0 / 372 - Infer grammar PASSED  314ms
+  Total failed: 0 / 133 - Infer bpe PASSED  25.40ms
+  Total failed: 0 / 158 - Infer harmony PASSED  85.74ms
+  Total failed: 0 / 196 - Infer gemma 4 PASSED  171.46ms
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00316062832807 cos=0.99999999999993 norm=17.7885358546817/17.7885352733463
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000089406967 maxrel=0.000360463048 cos=0.99999999999992 norm=13.9925594076577/13.9925588577698
+     case1.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00000229477882 maxrel=0.00012030040094 cos=0.99999999999986 norm=23.6743997196054/23.6743995557688
+     case1.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000116601586 maxrel=0.00027999734305 cos=0.99999999999984 norm=18.5071587819716/18.5071585256886
+     case2.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000216066837 maxrel=0.00052660501973 cos=0.99999999999988 norm=29.202424139837/29.2024237083071
+     case2.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000125169754 maxrel=0.00040118871541 cos=0.99999999999986 norm=21.1578776128027/21.1578765267008
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000071525574 maxrel=0.00017719196676 cos=0.99999999999993 norm=14.5247235718083/14.5247228758821
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000143051147 maxrel=0.00316062832807 cos=0.99999999999993 norm=17.7885358546817/17.7885352733463
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000166893005 maxrel=0.00004221365376 cos=0.99999999999988 norm=16.4404498881536/16.440449763756
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000084936619 maxrel=0.000190965754 cos=0.99999999999986 norm=12.6846683638163/12.6846685167917
+     case1.norm: n=576 failed=0 nonfinite=0 worst=-1 maxabs=0.00000304728746 maxrel=0.00022603954877 cos=0.99999999999982 norm=23.6719437959655/23.6719433016252
+     case1.logits: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.00000165402889 maxrel=0.00361723667999 cos=0.99999999999984 norm=19.4934896039184/19.4934892252445
+     case2.norm: n=832 failed=0 nonfinite=0 worst=-1 maxabs=0.00000220537186 maxrel=0.00014278711069 cos=0.99999999999987 norm=27.0741607043723/27.074159996827
+     case2.logits: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.00000125169754 maxrel=0.00029873103927 cos=0.99999999999985 norm=20.1231757139483/20.1231745876539
+     case0.norm: n=320 failed=0 nonfinite=0 worst=-1 maxabs=0.00000178813934 maxrel=0.00013150982927 cos=0.99999999999989 norm=16.4414442418574/16.4414443129187
+     case0.logits: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.00000083446503 maxrel=0.01314437283528 cos=0.99999999999988 norm=12.6869689667665/12.6869689802694
+     MoE case 0 Q8_0 vs FP32: n=480 failed=0 nonfinite=0 worst=-1 maxabs=0.04946805536747 maxrel=14.137287476035 cos=0.99971222276495 norm=12.6970492426664/12.6846685167917
+     MoE case 1 Q8_0 vs FP32: n=864 failed=0 nonfinite=0 worst=-1 maxabs=0.21287947893143 maxrel=65.1066273917005 cos=0.99910063510801 norm=19.4367001340644/19.4934892252445
+     MoE case 2 Q8_0 vs FP32: n=1248 failed=0 nonfinite=0 worst=-1 maxabs=0.03730249404907 maxrel=9.42008854170797 cos=0.9998256977651 norm=20.1633463817761/20.1231745876539

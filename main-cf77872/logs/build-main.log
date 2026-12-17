@@ -1,0 +1,6 @@
+>>> demo llm-bench (x86_64-win64, Delphi 37.0)
+OK: <bench-main>\src\main\bin\delphi\demos\llm-bench.exe
+ALL DEMOS OK
+>>> demo llm-quickstart (x86_64-win64, Delphi 37.0)
+OK: <bench-main>\src\main\bin\delphi\demos\llm-quickstart.exe
+ALL DEMOS OK
